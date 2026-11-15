@@ -240,12 +240,13 @@ Free plan check: Workers free allows 100,000 requests a day; KV free allows 100,
 * 2026-11-16: Owner created the local GitHub OAuth App. GitHub's new form has a "Redirect URIs" list and an "Expire user access tokens" box (ticked by default); owner unticked it, because the connector does not refresh GitHub tokens. README updated.
 * 2026-11-16: Added a log line in src/github.ts that records the GitHub path, status and token scopes on any GitHub error (never the token).
 * 2026-11-16: REAL local test with MCP Inspector passed: GitHub login and allowlist OK, list_repos OK, setup_project created private repo helloazmi/setup-test with CLAUDE.md, PHASE1.md, PHASE2.md, .gitignore, README.md in one commit. Part A done.
+* 2026-11-16: Pushed to private repo helloazmi/claude-custom-connector-github (owner chose this name; Worker name stays github-connector). Created KV namespace github-connector-oauth (id f2aafd8232144f60a9e343e709ca0d28). Set MCP_RESOURCE to https://github-connector.azmi-akash.workers.dev/mcp.
 
 ## Open issues
 1. Local test against real GitHub passed (2026-11-16). Production not yet deployed.
 5. GitHub OAuth Apps must have "Expire user access tokens" unticked; otherwise the connector needs reconnecting every 8 hours. Token refresh support could be added later if wanted.
 6. wrangler dev warns that CIMD (Client ID Metadata Documents) is off. Claude uses automatic registration (DCR), which is on, so this is fine. Can be enabled later with the `global_fetch_strictly_public` flag if needed.
-2. `wrangler.jsonc` still has placeholders: `YOUR-SUBDOMAIN` in `MCP_RESOURCE` and the KV namespace ID. Both are filled in at README steps 7 and 8, before connecting Workers Builds.
+2. `wrangler.jsonc` placeholders filled in (KV ID and subdomain azmi-akash).
 3. `list_repos` reads up to 500 repos (5 pages). Fine for personal use.
 4. `read_file` handles text files up to about 1 MB (GitHub API limit) and shows at most 200,000 characters.
 

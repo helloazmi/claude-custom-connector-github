@@ -19,7 +19,7 @@
 	"vars": {
 		// The exact URL Claude connects to. Replace YOUR-SUBDOMAIN with your workers.dev subdomain.
 		// Local testing overrides this through .dev.vars.
-		"MCP_RESOURCE": "https://github-connector.YOUR-SUBDOMAIN.workers.dev/mcp"
+		"MCP_RESOURCE": "https://github-connector.azmi-akash.workers.dev/mcp"
 	},
 
 	// Storage for login grants and tokens (all encrypted by the OAuth library).
@@ -28,7 +28,7 @@
 	"kv_namespaces": [
 		{
 			"binding": "OAUTH_KV",
-			"id": "PASTE-YOUR-KV-NAMESPACE-ID-HERE"
+			"id": "f2aafd8232144f60a9e343e709ca0d28"
 		}
 	],
 
