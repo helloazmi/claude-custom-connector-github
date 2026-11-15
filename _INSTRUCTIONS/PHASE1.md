@@ -241,6 +241,7 @@ Free plan check: Workers free allows 100,000 requests a day; KV free allows 100,
 * 2026-11-16: Added a log line in src/github.ts that records the GitHub path, status and token scopes on any GitHub error (never the token).
 * 2026-11-16: REAL local test with MCP Inspector passed: GitHub login and allowlist OK, list_repos OK, setup_project created private repo helloazmi/setup-test with CLAUDE.md, PHASE1.md, PHASE2.md, .gitignore, README.md in one commit. Part A done.
 * 2026-11-16: Pushed to private repo helloazmi/claude-custom-connector-github (owner chose this name; Worker name stays github-connector). Created KV namespace github-connector-oauth (id f2aafd8232144f60a9e343e709ca0d28). Set MCP_RESOURCE to https://github-connector.azmi-akash.workers.dev/mcp.
+* 2026-11-16: Worker github-connector created in Cloudflare (the import flow first said it did not exist, but it had created a placeholder Worker). Owner created the production GitHub OAuth App (callback https://github-connector.azmi-akash.workers.dev/callback), added GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET as Secrets in the dashboard, and connected the repo under Settings > Builds (branch main, deploy command npx wrangler deploy, preview builds off). Pushed this log update to trigger the first build.
 
 ## Open issues
 1. Local test against real GitHub passed (2026-11-16). Production not yet deployed.
