@@ -1,0 +1,7 @@
+# Local testing only. Copy this file to .dev.vars and fill it in.
+# .dev.vars is git ignored, so these values never reach GitHub.
+# Use the LOCAL GitHub OAuth App (callback http://localhost:8788/callback).
+
+GITHUB_CLIENT_ID=your-local-oauth-app-client-id
+GITHUB_CLIENT_SECRET=your-local-oauth-app-client-secret
+MCP_RESOURCE=http://localhost:8788/mcp

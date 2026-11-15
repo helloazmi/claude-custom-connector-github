@@ -1,0 +1,45 @@
+/**
+ * Cloudflare Worker settings. Workers Builds reads this file on every push to main.
+ * Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+ *
+ * Secrets are NOT in this file. Set them in the Cloudflare dashboard:
+ * Workers & Pages > github-connector > Settings > Variables and Secrets (type: Secret)
+ *   GITHUB_CLIENT_ID
+ *   GITHUB_CLIENT_SECRET
+ * For local testing they go in .dev.vars (git ignored), see .dev.vars.example.
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// Must match the Worker name in the Cloudflare dashboard.
+	"name": "github-connector",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-11-15",
+	"compatibility_flags": ["nodejs_compat"],
+
+	"vars": {
+		// The exact URL Claude connects to. Replace YOUR-SUBDOMAIN with your workers.dev subdomain.
+		// Local testing overrides this through .dev.vars.
+		"MCP_RESOURCE": "https://github-connector.YOUR-SUBDOMAIN.workers.dev/mcp"
+	},
+
+	// Storage for login grants and tokens (all encrypted by the OAuth library).
+	// Create it in the dashboard (Storage and Databases > KV) and paste its ID here.
+	// The ID is not a secret.
+	"kv_namespaces": [
+		{
+			"binding": "OAUTH_KV",
+			"id": "PASTE-YOUR-KV-NAMESPACE-ID-HERE"
+		}
+	],
+
+	// Never wipe settings you made in the dashboard when deploying.
+	"keep_vars": true,
+
+	"observability": { "enabled": true },
+
+	"dev": { "port": 8788 },
+
+	"secrets": {
+		"required": ["GITHUB_CLIENT_ID", "GITHUB_CLIENT_SECRET"]
+	}
+}

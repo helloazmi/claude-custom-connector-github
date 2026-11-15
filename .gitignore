@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Secrets: never commit these
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.pem
+*.key
+*.token
+tokens.*
+secrets.*
+.secrets/
+
+# Wrangler local state and build output
+.wrangler/
+dist/
+worker-configuration.d.ts.bak
+
+# Logs and OS clutter
+*.log
+npm-debug.log*
+.DS_Store
