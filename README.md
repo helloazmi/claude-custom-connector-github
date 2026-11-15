@@ -1,5 +1,7 @@
 # github-connector
 
+New here? Read [HOW-IT-WORKS.md](HOW-IT-WORKS.md) first for a plain language overview.
+
 A private Claude custom connector: a remote MCP server on Cloudflare Workers that lets Claude manage **one** GitHub account (`helloazmi`). Nobody else can log in, and nothing can be deleted.
 
 ## What it does

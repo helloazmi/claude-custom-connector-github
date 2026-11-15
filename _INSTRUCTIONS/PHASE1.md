@@ -1,7 +1,7 @@
 # PHASE 1: GitHub custom connector for Claude
 
 ## Status
-Phase 1A done. Phase 1B code **built and tested locally, including a real GitHub login** (Part A done). Now deploying (Part B). See Next steps.
+Phase 1A done. Phase 1B code **built and tested locally, including a real GitHub login** (Part A done). Deployed and connected in Claude (Parts B and C done). Remaining: owner runs the post deploy checklist, ending with the voice test. See Next steps.
 
 Last updated: 2026-11-15
 
@@ -242,6 +242,8 @@ Free plan check: Workers free allows 100,000 requests a day; KV free allows 100,
 * 2026-11-16: REAL local test with MCP Inspector passed: GitHub login and allowlist OK, list_repos OK, setup_project created private repo helloazmi/setup-test with CLAUDE.md, PHASE1.md, PHASE2.md, .gitignore, README.md in one commit. Part A done.
 * 2026-11-16: Pushed to private repo helloazmi/claude-custom-connector-github (owner chose this name; Worker name stays github-connector). Created KV namespace github-connector-oauth (id f2aafd8232144f60a9e343e709ca0d28). Set MCP_RESOURCE to https://github-connector.azmi-akash.workers.dev/mcp.
 * 2026-11-16: Worker github-connector created in Cloudflare (the import flow first said it did not exist, but it had created a placeholder Worker). Owner created the production GitHub OAuth App (callback https://github-connector.azmi-akash.workers.dev/callback), added GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET as Secrets in the dashboard, and connected the repo under Settings > Builds (branch main, deploy command npx wrangler deploy, preview builds off). Pushed this log update to trigger the first build.
+* 2026-11-16: First Workers Build succeeded: https://github-connector.azmi-akash.workers.dev is live (home page OK, /mcp returns 401 with correct discovery metadata). Owner added the custom connector in Claude and connected it.
+* 2026-11-16: Added HOW-IT-WORKS.md (plain language overview of Claude, connector, GitHub and Cloudflare), linked from README.
 
 ## Open issues
 1. Local test against real GitHub passed (2026-11-16). Production not yet deployed.
@@ -252,7 +254,7 @@ Free plan check: Workers free allows 100,000 requests a day; KV free allows 100,
 4. `read_file` handles text files up to about 1 MB (GitHub API limit) and shows at most 200,000 characters.
 
 ## Next steps
-1. Owner: README section A (local test with the MCP Inspector and a local GitHub OAuth App).
-2. Owner: README section B (push to `github-connector`, KV, Workers Builds, production OAuth App, secrets).
-3. Owner: README section C (add the connector in Claude) and the test checklist, ending with the voice test.
+1. Done: README section A (local test).
+2. Done: README section B (deploy).
+3. Done: README section C (connector added in Claude). Remaining: the test checklist, ending with the voice test.
 4. Report any failures here under Open issues; then mark Phase 1 done.
